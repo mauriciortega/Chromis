@@ -2,8 +2,11 @@ buildscript {
     repositories {
         jcenter()
     }
+    repositories {
+        gradlePluginPortal()
+    }
     dependencies {
-        classpath 'com.github.jengelman.gradle.plugins:shadow:5.2.0'
+        classpath 'com.github.johnrengelman.shadow:com.github.johnrengelman.shadow.gradle.plugin:5.2.0'
     }
 }
 
@@ -57,6 +60,7 @@ dependencies {
 
     implementation name: 'colorpicker'
     implementation 'com.sun.jersey:jersey-client:1.8'
+    implementation 'com.lowagie:itext:2.1.7'
 }
 
 //create a single Jar with all dependencies
@@ -84,7 +88,7 @@ jar {
 
 // Este es el bueno
 shadowJar {
-    baseName = 'chromispos'
-    classifier = ''
+    archivesBaseName='chromispos'
+    archiveClassifier = ''
     archiveVersion = ''
 }

@@ -69,6 +69,7 @@ import java.util.logging.Logger;
  */
 public class JPanelCSVImport extends JPanel implements JPanelView {
 
+    private final Logger logger = Logger.getLogger(JPanelCSVImport.class.getName());
     private AppView m_App;
     private AppProperties m_props;
     private ArrayList<String> Headers = new ArrayList<>();
@@ -301,7 +302,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
                 m_CategoryModel.setSelectedItem(null);
                 taxcatmodel.setSelectedFirst();
             } catch (BasicException ex) {
-                Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+                logger.log(Level.SEVERE, null, ex);
             }
 
         }
@@ -481,7 +482,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
             try {
                 ImportCsvFile(jFileName.getText());
             } catch (IOException ex) {
-                Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+                logger.log(Level.SEVERE, null, ex);
             }
 
         }
@@ -614,6 +615,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
                             case "Duplicate Barcode found.":
                             case "Duplicate Description found.":
                             case "Exception":
+                                logger.log(Level.INFO, "Data invalid -> productReference: " + productReference + ", productBarcode: " + productBarcode + ", productName: " + productName + ", siteGuid: " + siteGuid);
                                 invalidRecords++;
                                 createCSVEntry(recordType, null, null);
                                 break;
@@ -691,7 +693,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
                     String cat = (String) cat_list.get(Category);
                     return (cat);
                 } catch (BasicException ex) {
-                    Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+                    logger.log(Level.SEVERE, null, ex);
                 }
             }
         }
@@ -746,7 +748,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
                 noChanges++;
             }
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
     }
 
@@ -1050,7 +1052,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
             }
 
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
     }
 
@@ -1078,7 +1080,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         try {
             m_dlSystem.execAddCSVEntry(myprod);
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
     }
 
@@ -1096,7 +1098,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         try {
             return (m_dlSystem.getProductRecordType(myprod));
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
         return "Exception";
     }
@@ -2199,7 +2201,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         try {
             GetheadersFromFile(jFileName.getText());
         } catch (IOException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
     }//GEN-LAST:event_jHeaderReadActionPerformed
 
@@ -2240,7 +2242,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
             try {
                 AppConfig.getInstance().save();
             } catch (IOException ex) {
-                Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+                logger.log(Level.SEVERE, null, ex);
             }
         }
 
@@ -2267,7 +2269,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
                 jComboDefaultCategory.setModel(m_CategoryModel);
             }
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
         checkFieldMapping();
 
@@ -2297,7 +2299,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         try {
             profile = m_dlSystem.getCSVProfile(jProfileName.getSelectedItem().toString());
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
 
         // jComboSeparator.setSelectedItem(profile.getSeparator());
@@ -2431,7 +2433,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
             jProfileName.addActionListener(new ReloadProfilesActionListener());
             jProfileName.setModel(m_ProfilesModel);
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
 
     }//GEN-LAST:event_jBtnSaveProfileActionPerformed
@@ -2452,7 +2454,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
             jProfileName.addActionListener(new ReloadProfilesActionListener());
             jProfileName.setModel(m_ProfilesModel);
         } catch (BasicException ex) {
-            Logger.getLogger(JPanelCSVImport.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
         jBtnDeleteProfile.setEnabled(false);
 

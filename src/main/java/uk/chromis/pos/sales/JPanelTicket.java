@@ -1086,6 +1086,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, BeanFac
     }
 
     private void stateTransition(char cTrans) {
+        // MOB --> ---che logica fea para manejar estados (la complejidad no le importaba o no la conocia John)
         // if the user has pressed 'enter' or '?' read the number enter and check in barcodes
         if ((cTrans == '\n') || (cTrans == '?')) {
             /**
@@ -1696,6 +1697,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, BeanFac
     }
 
     private boolean closeTicket(TicketInfo ticket, Object ticketext) {
+        // MOB --> Cierra el ticket
         AutoLogoff.getInstance().deactivateTimer();
         boolean resultok = false;
 

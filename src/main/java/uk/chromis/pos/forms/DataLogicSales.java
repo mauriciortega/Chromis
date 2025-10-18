@@ -1201,6 +1201,7 @@ public class DataLogicSales extends BeanFactoryDataSingle {
      * @throws BasicException
      */
     public final void saveTicket(final TicketInfo ticket, final String location) throws BasicException {
+        //MOB -> Proceso de guardado de ticket
 
         Transaction t;
         t = new Transaction(s) {
